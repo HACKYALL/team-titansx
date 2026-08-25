@@ -574,14 +574,24 @@
         <!-- RELAXING OPEN GROUND NATURAL SCENERY -->
         <a-entity id="courtyard-env">
             <!-- Grass ground -->
-            <a-plane id="ground" rotation="-90 0 0" width="24" height="24" material="src: #groundCanvas; roughness: 0.95" shadow="receive: true"></a-plane>
+            <a-plane id="ground" rotation="-90 0 0" width="60" height="60" material="src: #groundCanvas; roughness: 0.95; repeat: 2.5 2.5" shadow="receive: true"></a-plane>
 
-            <!-- Rolling Green Hills in the distance -->
-            <a-sphere position="-14 -2 -14" radius="10" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
-            <a-sphere position="14 -2 -14" radius="10" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
-            <a-sphere position="0 -3 -17" radius="13" color="#2b6122" material="roughness: 1.0; flatShading: true;"></a-sphere>
-            <a-sphere position="-18 -3 -6" radius="11" color="#4c8c3e" material="roughness: 1.0; flatShading: true;"></a-sphere>
-            <a-sphere position="18 -3 -6" radius="11" color="#4c8c3e" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <!-- Rolling Green Hills in the far distance (pushed back so they don't block view) -->
+            <!-- Back hills - far away -->
+            <a-sphere position="-25 -6 -38" radius="14" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="25 -6 -38" radius="14" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="0 -7 -45" radius="16" color="#2b6122" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="-40 -7 -30" radius="13" color="#4c8c3e" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="40 -7 -30" radius="13" color="#4c8c3e" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <!-- Side hills -->
+            <a-sphere position="-35 -7 -10" radius="12" color="#3e8e2e" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="35 -7 -10" radius="12" color="#3e8e2e" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="-30 -7 10" radius="11" color="#4a9140" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="30 -7 10" radius="11" color="#4a9140" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <!-- Behind player hills -->
+            <a-sphere position="-20 -6 25" radius="13" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="20 -6 25" radius="13" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="0 -7 35" radius="15" color="#2b6122" material="roughness: 1.0; flatShading: true;"></a-sphere>
 
             <!-- Low-poly stylized green trees -->
             <!-- Tree 1 -->
@@ -652,6 +662,30 @@
         <!-- BALLS (Striker ball & Defender ball) -->
         <!-- Striker ball (Leather/Jute cord style) -->
         <a-sphere id="ball" class="grabbable" position="0 1.2 -1" radius="0.12" color="#c85a17" material="roughness: 0.8" shadow="cast: true; receive: true" desktop-interact hover-highlight></a-sphere>
+
+        <!-- TRAJECTORY AIM DOTS (20 small spheres for parabolic arc preview) -->
+        <a-entity id="trajectory-container">
+            <a-sphere class="traj-dot" radius="0.03" color="#fbc02d" material="shader: flat; opacity: 0.85; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#fbc02d" material="shader: flat; opacity: 0.82; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#fbc02d" material="shader: flat; opacity: 0.79; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#f9a825" material="shader: flat; opacity: 0.76; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#f9a825" material="shader: flat; opacity: 0.73; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#f57f17" material="shader: flat; opacity: 0.70; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#f57f17" material="shader: flat; opacity: 0.67; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#ef6c00" material="shader: flat; opacity: 0.64; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#ef6c00" material="shader: flat; opacity: 0.61; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#e65100" material="shader: flat; opacity: 0.58; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#e65100" material="shader: flat; opacity: 0.55; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#d84315" material="shader: flat; opacity: 0.52; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#d84315" material="shader: flat; opacity: 0.49; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#bf360c" material="shader: flat; opacity: 0.46; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#bf360c" material="shader: flat; opacity: 0.43; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.03" color="#ff1744" material="shader: flat; opacity: 0.40; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.028" color="#ff1744" material="shader: flat; opacity: 0.37; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.026" color="#ff1744" material="shader: flat; opacity: 0.34; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.024" color="#ff1744" material="shader: flat; opacity: 0.31; transparent: true" visible="false"></a-sphere>
+            <a-sphere class="traj-dot" radius="0.022" color="#ff1744" material="shader: flat; opacity: 0.28; transparent: true" visible="false"></a-sphere>
+        </a-entity>
         
         <!-- Defender ball (Soft rubber target style) -->
         <a-sphere id="def-ball" position="0 -10 -8" radius="0.12" color="#ff2222" material="roughness: 0.5" shadow="cast: true" visible="false"></a-sphere>
@@ -966,6 +1000,10 @@
         let grabbingController = null;
         let isDesktopGrab = false;
 
+        // Trajectory aiming system
+        let trajectoryDots = [];
+        let isShowingTrajectory = false;
+
         // Locomotion coordinates bounds
         const bounds = { xMin: -7.5, xMax: 7.5, zMin: -11.5, zMax: 5.5 };
 
@@ -1078,16 +1116,24 @@
                             }
                         }
                     } else {
-                        // Display throwing charge HUD indicator
+                        // Display throwing charge HUD indicator + trajectory preview
                         if (grabbedObj === ball.el && grabbingController === head) {
                             const duration = (performance.now() - this.spacePressStart) / 1000;
                             const power = Math.min(100, Math.round((Math.min(1.2, duration) / 1.2) * 100));
                             showCenterInstructions(`Charging Throw: ${power}% (Release Space to Throw)`);
+                            
+                            // Calculate and show trajectory arc
+                            const forceMult = Math.min(22, 9 + duration * 11);
+                            const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(head.object3D.quaternion);
+                            dir.y += 0.18;
+                            dir.normalize().multiplyScalar(forceMult);
+                            updateTrajectoryPreview(ball.x, ball.y, ball.z, dir.x, dir.y, dir.z);
                         }
                     }
                 } else {
                     if (this.spacePressed) {
                         this.spacePressed = false;
+                        hideTrajectoryPreview();
                         if (grabbedObj === ball.el && grabbingController === head) {
                             const duration = (performance.now() - this.spacePressStart) / 1000;
                             const forceMult = Math.min(22, 9 + duration * 11);
@@ -1177,10 +1223,27 @@
                 grabObject(this.el, head, true);
                 this.clickStart = performance.now();
 
-                // Listen for desktop release anywhere on screen
+                // Start trajectory charging preview loop for desktop
                 const self = this;
+                this._chargeInterval = setInterval(() => {
+                    if (grabbedObj === self.el && grabbingController === head) {
+                        const duration = (performance.now() - self.clickStart) / 1000;
+                        const power = Math.min(100, Math.round((Math.min(1.2, duration) / 1.2) * 100));
+                        showCenterInstructions(`Charging Throw: ${power}% (Release to Throw)`);
+                        
+                        const forceMult = Math.min(22, 9 + duration * 11);
+                        const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(head.object3D.quaternion);
+                        dir.y += 0.18;
+                        dir.normalize().multiplyScalar(forceMult);
+                        updateTrajectoryPreview(ball.x, ball.y, ball.z, dir.x, dir.y, dir.z);
+                    }
+                }, 50);
+
+                // Listen for desktop release anywhere on screen
                 const releaseHandler = function () {
                     window.removeEventListener('mouseup', releaseHandler);
+                    clearInterval(self._chargeInterval);
+                    hideTrajectoryPreview();
                     // Ensure we only release desktop mouse-held objects
                     if (grabbedObj && grabbingController === head) {
                         const duration = (performance.now() - self.clickStart) / 1000;
@@ -1365,6 +1428,48 @@
             ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
             ctx.lineWidth = 6;
             ctx.strokeRect(20, 20, 472, 472);
+        }
+
+        // -------------------------------------------------------------
+        // TRAJECTORY AIMING PREVIEW SYSTEM
+        // -------------------------------------------------------------
+        function initTrajectoryDots() {
+            trajectoryDots = Array.from(document.querySelectorAll('.traj-dot'));
+        }
+
+        function updateTrajectoryPreview(startX, startY, startZ, vx, vy, vz) {
+            if (trajectoryDots.length === 0) return;
+            isShowingTrajectory = true;
+            
+            const gravity = -9.8;
+            const timeStep = 0.08; // seconds between each dot
+            
+            let px = startX;
+            let py = startY;
+            let pz = startZ;
+            let cvx = vx;
+            let cvy = vy;
+            let cvz = vz;
+            
+            for (let i = 0; i < trajectoryDots.length; i++) {
+                const t = timeStep * (i + 1);
+                const dotX = startX + vx * t;
+                const dotY = startY + vy * t + 0.5 * gravity * t * t;
+                const dotZ = startZ + vz * t;
+                
+                // Stop drawing below ground level
+                if (dotY < 0.02) {
+                    trajectoryDots[i].setAttribute('visible', false);
+                } else {
+                    trajectoryDots[i].setAttribute('visible', true);
+                    trajectoryDots[i].setAttribute('position', `${dotX} ${dotY} ${dotZ}`);
+                }
+            }
+        }
+
+        function hideTrajectoryPreview() {
+            isShowingTrajectory = false;
+            trajectoryDots.forEach(dot => dot.setAttribute('visible', false));
         }
 
         // -------------------------------------------------------------
@@ -2176,6 +2281,7 @@
         // On DOM Loaded
         window.addEventListener('load', () => {
             initProceduralTextures();
+            initTrajectoryDots();
             initSceneEntities();
             
             // Prompt safety warning before opening main menu
