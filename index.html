@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lagori VR — Traditional Indian Seven Stones Game</title>
+    <title>Lagori VR — Relaxing Open Ground Seven Stones Game</title>
     <!-- Google Fonts for premium typography -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     
@@ -11,15 +11,16 @@
     <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
 
     <style>
-        /* CSS Variables for design system */
+        /* CSS Variables for natural bright playground design system */
         :root {
-            --primary: #ff8c00;      /* Deep Saffron */
-            --primary-dark: #b36200;
-            --accent: #d4af37;       /* Metallic Gold */
-            --bg-glass: rgba(26, 19, 12, 0.75);
-            --border-glass: rgba(255, 140, 0, 0.25);
-            --text: #ffffff;
-            --text-muted: #e0d0c0;
+            --primary: #2e7d32;      /* Fresh Grass Green */
+            --primary-dark: #1b5e20;
+            --accent: #f57c00;       /* Sunny Orange */
+            --accent-gold: #fbc02d;  /* Golden Amber */
+            --bg-glass: rgba(255, 255, 255, 0.9); /* Bright Frosted Glass */
+            --border-glass: rgba(46, 125, 50, 0.22);
+            --text: #1b2d1b;         /* Dark forest charcoal text for high readability */
+            --text-muted: #4e5d4e;
         }
 
         * {
@@ -34,7 +35,7 @@
             height: 100%;
             font-family: 'Outfit', sans-serif;
             overflow: hidden;
-            background-color: #0d1b2a;
+            background-color: #e8f5e9;
             color: var(--text);
         }
 
@@ -60,18 +61,18 @@
         /* Glassmorphic Panel Styles */
         .glass-panel {
             background: var(--bg-glass);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
             border: 1px solid var(--border-glass);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+            border-radius: 20px;
+            padding: 26px;
+            box-shadow: 0 10px 35px 0 rgba(46, 125, 50, 0.12);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .glass-panel:hover {
-            border-color: rgba(212, 175, 55, 0.4);
-            box-shadow: 0 12px 40px 0 rgba(255, 140, 0, 0.2);
+            border-color: rgba(46, 125, 50, 0.45);
+            box-shadow: 0 14px 45px 0 rgba(46, 125, 50, 0.2);
         }
 
         /* Top HUD Bar */
@@ -96,15 +97,15 @@
             justify-content: center;
             min-width: 130px;
             padding: 10px 20px;
-            border-radius: 12px;
+            border-radius: 14px;
             text-align: center;
         }
 
         .hud-value {
             font-size: 24px;
             font-weight: 800;
-            color: var(--accent);
-            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            color: var(--primary-dark);
+            text-shadow: 0 1px 2px rgba(46, 125, 50, 0.25);
         }
 
         .hud-label {
@@ -113,6 +114,7 @@
             letter-spacing: 2px;
             color: var(--text-muted);
             margin-top: 4px;
+            font-weight: 600;
         }
 
         /* Menu Overlay Screens */
@@ -121,8 +123,8 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) scale(0.9);
-            width: 90%;
-            max-width: 580px;
+            width: 92%;
+            max-width: 600px;
             max-height: 85vh;
             overflow-y: auto;
             opacity: 0;
@@ -146,16 +148,16 @@
             font-weight: 800;
             text-align: center;
             margin: 0;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            text-shadow: 0 2px 4px rgba(46, 125, 50, 0.15);
             letter-spacing: 2px;
         }
 
         .title-divider {
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
             width: 80%;
             margin: 10px auto 20px auto;
         }
@@ -181,17 +183,17 @@
         }
 
         .btn {
-            background: linear-gradient(135deg, rgba(255, 140, 0, 0.15) 0%, rgba(212, 175, 55, 0.05) 100%);
+            background: linear-gradient(135deg, rgba(46, 125, 50, 0.08) 0%, rgba(251, 192, 45, 0.03) 100%);
             border: 1px solid var(--border-glass);
-            border-radius: 12px;
-            color: #fff;
+            border-radius: 14px;
+            color: var(--text);
             padding: 14px 20px;
             font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
             transition: all 0.25s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
             flex: 1;
         }
 
@@ -199,8 +201,8 @@
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
             border-color: transparent;
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
-            color: #000;
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.25);
+            color: #ffffff;
             font-weight: 700;
         }
 
@@ -210,13 +212,13 @@
 
         .btn-primary {
             background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            color: #000;
+            color: #ffffff;
             font-weight: 700;
             border: none;
         }
 
         .btn-primary:hover {
-            box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5);
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.35);
             transform: translateY(-3px);
         }
 
@@ -259,12 +261,12 @@
             font-weight: 600;
             font-size: 18px;
             letter-spacing: 1px;
-            color: var(--accent);
-            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-            background: rgba(0, 0, 0, 0.6);
+            color: var(--primary-dark);
+            text-shadow: 0 1px 3px rgba(255,255,255,0.8);
+            background: rgba(255, 255, 255, 0.85);
             padding: 8px 24px;
             border-radius: 20px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid rgba(46, 125, 50, 0.3);
             pointer-events: none;
             opacity: 0;
             transition: opacity 0.4s;
@@ -284,7 +286,7 @@
             width: 6px;
         }
         .overlay-screen::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.2);
+            background: rgba(0, 0, 0, 0.05);
             border-radius: 10px;
         }
         .overlay-screen::-webkit-scrollbar-thumb {
@@ -351,7 +353,7 @@
                     <button class="btn btn-primary" onclick="startGame('hard')">PLAY: HARD</button>
                 </div>
                 <button class="btn" onclick="showScreen('practice-screen')">PRACTICE ARENA</button>
-                <button class="btn" onclick="showScreen('controls-screen')">CONTROLLER CONTROLS</button>
+                <button class="btn" onclick="showScreen('controls-screen')">CONTROLLER & KEYBOARD CONTROLS</button>
                 <button class="btn" onclick="showScreen('history-screen')">CULTURAL SIGNIFICANCE</button>
             </div>
         </div>
@@ -374,7 +376,7 @@
         <div id="safety-screen" class="overlay-screen glass-panel interactive">
             <h1>PLAY SAFELY</h1>
             <div class="title-divider"></div>
-            <div style="background: rgba(255, 140, 0, 0.08); border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+            <div style="background: rgba(46, 125, 50, 0.08); border-left: 4px solid var(--primary); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
                 <h4 style="margin: 0 0 5px 0; color: var(--primary);">IMPORTANT AR/VR INSTRUCTIONS</h4>
                 <p style="margin: 0; font-size: 13.5px;">Because Lagori requires real spatial movements (reaching, stacking, ducking, throwing):</p>
             </div>
@@ -395,19 +397,24 @@
             <div class="title-divider"></div>
             
             <div style="display: flex; flex-direction: column; gap: 15px;">
-                <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
-                    <h3 style="color: var(--accent); margin: 0 0 5px 0;">META QUEST CONTROLLERS</h3>
-                    <p style="font-size: 13.5px; margin: 0;"><strong>Grab / Hold Stone:</strong> Aim controller pointer at a stone and hold down <strong>Trigger</strong>. Drag to move, release trigger to place.<br>
-                    <strong>Throwing Ball:</strong> Squeeze trigger to pick up the ball, swing controller physically, and release trigger at the arc to throw.<br>
-                    <strong>Movement:</strong> Left controller <strong>Thumbstick</strong> to walk inside the courtyard.<br>
-                    <strong>Snap Turning:</strong> Right controller <strong>Thumbstick</strong> (flick left/right) to rotate the view by 45 degrees comfort-style.</p>
+                <div style="border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 10px;">
+                    <h3 style="color: var(--primary-dark); margin: 0 0 5px 0;">META QUEST 3 CONTROLLERS</h3>
+                    <p style="font-size: 13.5px; margin: 0;">
+                        <strong>Grab / Hold Stone:</strong> Aim controller pointer at a stone and hold down <strong>Trigger</strong>. Drag to move, release trigger to place.<br>
+                        <strong>Throwing Ball:</strong> Squeeze trigger to pick up the ball, swing controller physically, and release trigger at the arc to throw.<br>
+                        <strong>Movement:</strong> Left controller <strong>Thumbstick</strong> to walk inside the open field.<br>
+                        <strong>Snap Turning:</strong> Right controller <strong>Thumbstick</strong> (flick left/right) to rotate the view by 45 degrees comfort-style.
+                    </p>
                 </div>
                 <div>
-                    <h3 style="color: var(--accent); margin: 0 0 5px 0;">DESKTOP FALLBACK CONTROLS</h3>
-                    <p style="font-size: 13.5px; margin: 0;"><strong>Movement:</strong> Use <strong>W, A, S, D</strong> or Arrow keys.<br>
-                    <strong>Grab Object:</strong> Click on a stone/ball with mouse pointer. The object will attach and float in front of the camera view.<br>
-                    <strong>Drop / Stack Stone:</strong> Click again to release.<br>
-                    <strong>Aim / Throw Ball:</strong> Hold mouse click to pull back, flick/release mouse to throw ball forward towards your gaze direction.</p>
+                    <h3 style="color: var(--primary-dark); margin: 0 0 5px 0;">SYNCHRONIZED KEYBOARD CONTROLS</h3>
+                    <p style="font-size: 13.5px; margin: 0;">
+                        <strong>Movement:</strong> Use <strong>W, A, S, D</strong> or Arrow keys.<br>
+                        <strong>Snap Turning:</strong> Press <strong>Q</strong> to turn 45° left, <strong>E</strong> to turn 45° right.<br>
+                        <strong>Grab Ball (Near):</strong> Stand near the ball and press <strong>Spacebar</strong>.<br>
+                        <strong>Charge & Throw Ball:</strong> Hold down <strong>Spacebar</strong> to charge throw velocity, release Spacebar to throw directly towards camera direction.<br>
+                        <strong>Grab & Drag Stone (Desktop):</strong> Click on a stone to carry it floating in front of your camera, walk to the pedestal, and click again to stack.
+                    </p>
                 </div>
             </div>
             
@@ -423,20 +430,20 @@
             
             <!-- Slide 1 -->
             <div id="slide-1" class="slider-content active">
-                <h3 style="color: var(--accent); margin-top:0;">What is Lagori?</h3>
+                <h3 style="color: var(--primary-dark); margin-top:0;">What is Lagori?</h3>
                 <p>Lagori (also called <strong>Pittu</strong>, <strong>Seven Stones</strong>, or <strong>Lingorchya</strong>) is an ancient street sport originating in India, dating back over 5,000 years. It is mentioned in classical Sanskrit texts including the Bhagavata Purana, where Lord Krishna is described playing the game with friends.</p>
                 <p>It remains a shared childhood memory across South Asia, representing teamwork, spatial strategy, physical agility, and simple outdoor joy.</p>
             </div>
 
             <!-- Slide 2 -->
             <div id="slide-2" class="slider-content">
-                <h3 style="color: var(--accent); margin-top:0;">Traditional Gameplay</h3>
+                <h3 style="color: var(--primary-dark); margin-top:0;">Traditional Gameplay</h3>
                 <p>The game is played between two teams: the <strong>Strikers</strong> and the <strong>Defenders</strong>. Strikers attempt to hit a tower of seven flat stones with a ball. Once the tower falls, they must quickly reconstruct it from bottom-to-top while the defenders throw the ball at them. If a striker is hit before completion, the team is out!</p>
             </div>
 
             <!-- Slide 3 -->
             <div id="slide-3" class="slider-content">
-                <h3 style="color: var(--accent); margin-top:0;">Physicality & Modern Decay</h3>
+                <h3 style="color: var(--primary-dark); margin-top:0;">Physicality & Modern Decay</h3>
                 <p>Unlike screen-based games, traditional Lagori requires rapid reflexes, lateral physical dodging, visual coordinate aiming, and spatial balance. Today, rapid urban congestion and small apartments mean green spaces for outdoor sports are disappearing. This XR game aims to preserve the raw physical motions in a safe, digital space.</p>
             </div>
 
@@ -453,25 +460,25 @@
             <div class="title-divider"></div>
             
             <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 6px;">
                     <span style="color: var(--text-muted);">Stone Hits:</span>
-                    <span style="font-weight:700; color: var(--accent);" id="res-hits">0</span>
+                    <span style="font-weight:700; color: var(--primary-dark);" id="res-hits">0</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 6px;">
                     <span style="color: var(--text-muted);">Reconstruct Speed:</span>
-                    <span style="font-weight:700; color: var(--accent);" id="res-speed">0s</span>
+                    <span style="font-weight:700; color: var(--primary-dark);" id="res-speed">0s</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 6px;">
                     <span style="color: var(--text-muted);">Dodges Completed:</span>
-                    <span style="font-weight:700; color: var(--accent);" id="res-dodges">0</span>
+                    <span style="font-weight:700; color: var(--primary-dark);" id="res-dodges">0</span>
                 </div>
-                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 6px;">
                     <span style="color: var(--text-muted);">Perfect Stack Bonus:</span>
-                    <span style="font-weight:700; color: var(--accent);" id="res-bonus">0</span>
+                    <span style="font-weight:700; color: var(--primary-dark);" id="res-bonus">0</span>
                 </div>
                 <div style="display: flex; justify-content: space-between; margin-top: 10px; font-size: 18px;">
                     <span style="font-weight:800;">TOTAL SCORE:</span>
-                    <span style="font-weight:800; color: var(--primary);" id="res-total">0</span>
+                    <span style="font-weight:800; color: var(--accent);" id="res-total">0</span>
                 </div>
             </div>
 
@@ -487,8 +494,8 @@
              renderer="antialias: true; colorManagement: true; sortObjects: true"
              vr-mode-ui="enabled: true">
              
-        <!-- A-Frame Custom Gradient Sky Asset -->
-        <a-sky material="shader: gradient; topColor: #0b1528; bottomColor: #c85a17;"></a-sky>
+        <!-- Relaxing natural blue daylight sky -->
+        <a-sky material="shader: gradient; topColor: #1e88e5; bottomColor: #e3f2fd;"></a-sky>
 
         <a-assets>
             <!-- Embed canvases as textures -->
@@ -503,44 +510,46 @@
             <canvas id="groundCanvas" class="hidden-canvas"></canvas>
         </a-assets>
 
-        <!-- Static lights -->
-        <a-light type="ambient" color="#2b3b4f" intensity="0.8"></a-light>
-        <a-light id="sun" type="directional" color="#ffa500" intensity="1.5" position="-4 5 -3" castShadow="true"></a-light>
+        <!-- Static daylight lighting -->
+        <a-light type="ambient" color="#e0f2f1" intensity="0.8"></a-light>
+        <a-light id="sun" type="directional" color="#fffde7" intensity="1.3" position="-5 7 -3" castShadow="true"></a-light>
 
-        <!-- CAMERA RIG FOR LOCOMOTION -->
-        <a-entity id="rig" position="0 0 1.2" wasd-locomotion>
+        <!-- CAMERA RIG FOR UNIFIED LOCOMOTION -->
+        <a-entity id="rig" position="0 0 1.2" unified-locomotion>
             <a-entity id="head" camera position="0 1.6 0" look-controls="pointerLockEnabled: false">
-                <!-- 3D UI menu board floating in front of player when in VR mode -->
+                <!-- 3D UI menu board floating in VR (Daylight styled bright glass) -->
                 <a-entity id="vr-menu-board" position="0 0 -2.2" scale="0.001 0.001 0.001" visible="false">
-                    <!-- Glass plane board background -->
-                    <a-plane width="3" height="2" color="#1a130c" material="transparent: true; opacity: 0.88; roughness: 0.8; metalness: 0.1;" stroke="#ff8c00">
-                        <a-text value="LAGORI VR: SEVEN STONES" align="center" position="0 0.7 0.01" scale="1.4 1.4 1.4" color="#d4af37"></a-text>
-                        <a-text value="Press trigger on buttons to play. Stand inside yellow circle." align="center" position="0 0.4 0.01" scale="0.8 0.8 0.8" color="#e0d0c0"></a-text>
+                    <!-- Frosted glass styled plane board -->
+                    <a-plane width="3" height="2.1" color="#ffffff" material="transparent: true; opacity: 0.94; roughness: 0.4; metalness: 0.0;" stroke="#2e7d32">
+                        <a-text value="LAGORI VR: SEVEN STONES" align="center" position="0 0.75 0.01" scale="1.4 1.4 1.4" color="#1b5e20"></a-text>
+                        <a-text value="Aim and throw. Press trigger on buttons to play." align="center" position="0 0.48 0.01" scale="0.8 0.8 0.8" color="#4e5d4e"></a-text>
                         
                         <!-- VR Buttons -->
-                        <a-plane width="0.7" height="0.25" color="#ff8c00" position="-0.8 -0.1 0.01" class="grabbable" data-action="play-easy" vr-btn>
-                            <a-text value="EASY" align="center" color="#000" scale="0.9 0.9 0.9" position="0 0 0.02"></a-text>
+                        <a-plane width="0.7" height="0.25" color="#2e7d32" position="-0.8 -0.05 0.01" class="grabbable" data-action="play-easy" vr-btn>
+                            <a-text value="EASY" align="center" color="#fff" scale="0.9 0.9 0.9" position="0 0 0.02"></a-text>
                         </a-plane>
-                        <a-plane width="0.7" height="0.25" color="#ff8c00" position="0 -0.1 0.01" class="grabbable" data-action="play-medium" vr-btn>
-                            <a-text value="MEDIUM" align="center" color="#000" scale="0.9 0.9 0.9" position="0 0 0.02"></a-text>
+                        <a-plane width="0.7" height="0.25" color="#2e7d32" position="0 -0.05 0.01" class="grabbable" data-action="play-medium" vr-btn>
+                            <a-text value="MEDIUM" align="center" color="#fff" scale="0.9 0.9 0.9" position="0 0 0.02"></a-text>
                         </a-plane>
-                        <a-plane width="0.7" height="0.25" color="#ff8c00" position="0.8 -0.1 0.01" class="grabbable" data-action="play-hard" vr-btn>
-                            <a-text value="HARD" align="center" color="#000" scale="0.9 0.9 0.9" position="0 0 0.02"></a-text>
+                        <a-plane width="0.7" height="0.25" color="#2e7d32" position="0.8 -0.05 0.01" class="grabbable" data-action="play-hard" vr-btn>
+                            <a-text value="HARD" align="center" color="#fff" scale="0.9 0.9 0.9" position="0 0 0.02"></a-text>
                         </a-plane>
                         
-                        <a-plane width="1.2" height="0.22" color="#d4af37" position="-0.65 -0.5 0.01" class="grabbable" data-action="practice" vr-btn>
+                        <a-plane width="1.2" height="0.22" color="#fbc02d" position="-0.65 -0.45 0.01" class="grabbable" data-action="practice" vr-btn>
                             <a-text value="PRACTICE ARENA" align="center" color="#000" scale="0.8 0.8 0.8" position="0 0 0.02"></a-text>
                         </a-plane>
-                        <a-plane width="1.2" height="0.22" color="#d4af37" position="0.65 -0.5 0.01" class="grabbable" data-action="exit" vr-btn>
+                        <a-plane width="1.2" height="0.22" color="#fbc02d" position="0.65 -0.45 0.01" class="grabbable" data-action="exit" vr-btn>
                             <a-text value="RESET ARENA" align="center" color="#000" scale="0.8 0.8 0.8" position="0 0 0.02"></a-text>
                         </a-plane>
+
+                        <a-text value="Keys: WASD to walk, Q/E to turn, Space to throw." align="center" position="0 -0.85 0.01" scale="0.7 0.7 0.7" color="#4e5d4e"></a-text>
                     </a-plane>
                 </a-entity>
 
                 <!-- 3D HUD floating display visible in VR -->
                 <a-entity id="vr-hud" position="0 0.7 -1.2" scale="0.3 0.3 0.3" rotation="20 0 0" visible="false">
-                    <a-plane width="2" height="0.4" color="#000" opacity="0.7" position="0 0 0">
-                        <a-text id="vr-hud-text" value="PHASE: STRIKE  |  SCORE: 0  |  TIME: 60" align="center" color="#ff8c00" scale="0.8 0.8 0.8" position="0 0 0.02"></a-text>
+                    <a-plane width="2.2" height="0.4" color="#ffffff" opacity="0.9" material="roughness: 0.5;">
+                        <a-text id="vr-hud-text" value="PHASE: STRIKE  |  SCORE: 0  |  TIME: 60" align="center" color="#1b5e20" scale="0.8 0.8 0.8" position="0 0 0.02"></a-text>
                     </a-plane>
                 </a-entity>
 
@@ -562,44 +571,72 @@
         <!-- Desktop cursor fallback -->
         <a-entity cursor="rayOrigin: mouse" raycaster="objects: .grabbable; far: 5"></a-entity>
 
-        <!-- HAVELI COURTYARD 3D MODELS (VR fallback environment) -->
+        <!-- RELAXING OPEN GROUND NATURAL SCENERY -->
         <a-entity id="courtyard-env">
-            <!-- Sand/clay ground -->
-            <a-plane id="ground" rotation="-90 0 0" width="24" height="24" material="src: #groundCanvas; roughness: 0.9; repeat: 1 1" shadow="receive: true"></a-plane>
+            <!-- Grass ground -->
+            <a-plane id="ground" rotation="-90 0 0" width="24" height="24" material="src: #groundCanvas; roughness: 0.95" shadow="receive: true"></a-plane>
 
-            <!-- Saffron/Terracotta courtyard boundaries (Pillars & Wall arches) -->
-            <!-- Back Wall -->
-            <a-box position="0 1.5 -12" width="16" height="3" depth="0.4" color="#8b3a21" material="roughness: 0.9"></a-box>
-            <!-- Decorative Back Arches -->
-            <a-cylinder position="-6 1.5 -11.7" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <a-cylinder position="-2 1.5 -11.7" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <a-cylinder position="2 1.5 -11.7" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <a-cylinder position="6 1.5 -11.7" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <!-- Diya Lamp brackets casting warm flickering lights -->
-            <a-cone position="-2 2.2 -11.5" radius-bottom="0.1" radius-top="0" height="0.1" color="#d4af37">
-                <a-light type="point" color="#ffaa22" intensity="1.2" distance="3" animation="property: intensity; to: 0.8; dir: alternate; dur: 350; loop: true"></a-light>
-            </a-cone>
-            <a-cone position="2 2.2 -11.5" radius-bottom="0.1" radius-top="0" height="0.1" color="#d4af37">
-                <a-light type="point" color="#ffaa22" intensity="1.2" distance="3" animation="property: intensity; to: 0.9; dir: alternate; dur: 280; loop: true"></a-light>
-            </a-cone>
+            <!-- Rolling Green Hills in the distance -->
+            <a-sphere position="-14 -2 -14" radius="10" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="14 -2 -14" radius="10" color="#3b7a30" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="0 -3 -17" radius="13" color="#2b6122" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="-18 -3 -6" radius="11" color="#4c8c3e" material="roughness: 1.0; flatShading: true;"></a-sphere>
+            <a-sphere position="18 -3 -6" radius="11" color="#4c8c3e" material="roughness: 1.0; flatShading: true;"></a-sphere>
 
-            <!-- Left Wall -->
-            <a-box position="-8 1.5 -4" width="0.4" height="3" depth="16" color="#8b3a21" material="roughness: 0.9"></a-box>
-            <a-cylinder position="-7.7 1.5 -8" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <a-cylinder position="-7.7 1.5 -4" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <a-cylinder position="-7.7 1.5 0" radius="0.3" height="3" color="#a0522d"></a-cylinder>
+            <!-- Low-poly stylized green trees -->
+            <!-- Tree 1 -->
+            <a-entity position="-7 0 -8">
+                <a-cylinder radius="0.15" height="1.8" color="#5d4037" material="roughness: 0.9"></a-cylinder>
+                <a-cone position="0 1.2 0" radius-bottom="0.9" radius-top="0" height="1.2" color="#33691e" material="roughness: 1.0"></a-cone>
+                <a-cone position="0 1.8 0" radius-bottom="0.7" radius-top="0" height="1.0" color="#43a047" material="roughness: 1.0"></a-cone>
+            </a-entity>
+            <!-- Tree 2 -->
+            <a-entity position="7 0 -8">
+                <a-cylinder radius="0.15" height="1.8" color="#5d4037" material="roughness: 0.9"></a-cylinder>
+                <a-cone position="0 1.2 0" radius-bottom="0.9" radius-top="0" height="1.2" color="#33691e" material="roughness: 1.0"></a-cone>
+                <a-cone position="0 1.8 0" radius-bottom="0.7" radius-top="0" height="1.0" color="#43a047" material="roughness: 1.0"></a-cone>
+            </a-entity>
+            <!-- Tree 3 -->
+            <a-entity position="-9 0 -3">
+                <a-cylinder radius="0.18" height="2.0" color="#5d4037" material="roughness: 0.9"></a-cylinder>
+                <a-cone position="0 1.4 0" radius-bottom="1.1" radius-top="0" height="1.4" color="#1b5e20" material="roughness: 1.0"></a-cone>
+                <a-cone position="0 2.1 0" radius-bottom="0.8" radius-top="0" height="1.1" color="#2e7d32" material="roughness: 1.0"></a-cone>
+            </a-entity>
+            <!-- Tree 4 -->
+            <a-entity position="9 0 -3">
+                <a-cylinder radius="0.18" height="2.0" color="#5d4037" material="roughness: 0.9"></a-cylinder>
+                <a-cone position="0 1.4 0" radius-bottom="1.1" radius-top="0" height="1.4" color="#1b5e20" material="roughness: 1.0"></a-cone>
+                <a-cone position="0 2.1 0" radius-bottom="0.8" radius-top="0" height="1.1" color="#2e7d32" material="roughness: 1.0"></a-cone>
+            </a-entity>
 
-            <!-- Right Wall -->
-            <a-box position="8 1.5 -4" width="0.4" height="3" depth="16" color="#8b3a21" material="roughness: 0.9"></a-box>
-            <a-cylinder position="7.7 1.5 -8" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <a-cylinder position="7.7 1.5 -4" radius="0.3" height="3" color="#a0522d"></a-cylinder>
-            <a-cylinder position="7.7 1.5 0" radius="0.3" height="3" color="#a0522d"></a-cylinder>
+            <!-- Decorative wooden fences along boundary -->
+            <!-- Back Fence -->
+            <a-box position="0 0.5 -11.5" width="16" height="0.08" depth="0.1" color="#a1887f"></a-box>
+            <a-box position="0 0.8 -11.5" width="16" height="0.08" depth="0.1" color="#a1887f"></a-box>
+            <!-- Fence Posts at intervals -->
+            <a-cylinder position="-8 0.5 -11.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="-4 0.5 -11.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="0 0.5 -11.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="4 0.5 -11.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="8 0.5 -11.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
 
-            <!-- Traditional Indian Tulsi planter/decorative centerpiece (acts as game boundary center decoration) -->
-            <a-box position="0 0.1 0" width="1.2" height="0.2" depth="1.2" color="#5c3a21"></a-box>
-            <a-box position="0 0.3 0" width="0.9" height="0.3" depth="0.9" color="#8b4513">
-                <a-cylinder position="0 0.25 0" radius="0.2" height="0.2" color="#228b22" material="roughness: 1.0"></a-cylinder>
-            </a-box>
+            <!-- Left Fence -->
+            <a-box position="-8 0.5 -4" width="0.1" height="0.08" depth="15" color="#a1887f"></a-box>
+            <a-box position="-8 0.8 -4" width="0.1" height="0.08" depth="15" color="#a1887f"></a-box>
+            <a-cylinder position="-8 0.5 -11.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="-8 0.5 -7.7" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="-8 0.5 -4" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="-8 0.5 -0.3" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="-8 0.5 3.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+
+            <!-- Right Fence -->
+            <a-box position="8 0.5 -4" width="0.1" height="0.08" depth="15" color="#a1887f"></a-box>
+            <a-box position="8 0.8 -4" width="0.1" height="0.08" depth="15" color="#a1887f"></a-box>
+            <a-cylinder position="8 0.5 -11.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="8 0.5 -7.7" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="8 0.5 -4" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="8 0.5 -0.3" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
+            <a-cylinder position="8 0.5 3.5" radius="0.06" height="1.2" color="#8d6e63"></a-cylinder>
         </a-entity>
 
         <!-- SAFETY BOUNDARY RINGS ON FLOOR -->
@@ -623,7 +660,7 @@
         <a-entity id="ai-avatar" position="0 0 -9" visible="false">
             <!-- Clay pedestal body -->
             <a-cylinder position="0 0.6 0" radius="0.25" height="1.2" color="#8b5a2b" material="roughness: 0.9"></a-cylinder>
-            <!-- Brass torso panel -->
+            <!-- Torso panel -->
             <a-box position="0 0.8 0" width="0.5" height="0.6" depth="0.4" color="#d4af37"></a-box>
             <!-- Head with traditional turban -->
             <a-sphere position="0 1.4 0" radius="0.2" color="#a0522d">
@@ -649,8 +686,8 @@
         // Custom Gradient Shader for sky sunset effect
         AFRAME.registerShader('gradient', {
             schema: {
-                topColor: {type: 'color', default: '#0b1528', is: 'uniform'},
-                bottomColor: {type: 'color', default: '#c85a17', is: 'uniform'}
+                topColor: {type: 'color', default: '#1e88e5', is: 'uniform'},
+                bottomColor: {type: 'color', default: '#e3f2fd', is: 'uniform'}
             },
             vertexShader: `
                 varying vec3 vWorldPosition;
@@ -672,7 +709,7 @@
         });
 
         // -------------------------------------------------------------
-        // WEB AUDIO SOUND SYNTHESIS ENGINE
+        // WEB AUDIO SOUND SYNTHESIS ENGINE (WITH BIRD CHIRPS)
         // -------------------------------------------------------------
         class SoundSynth {
             constructor() {
@@ -690,7 +727,6 @@
                 const now = this.ctx.currentTime;
 
                 if (type === 'throw') {
-                    // Wind up throw sough
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
                     osc.type = 'sine';
@@ -704,7 +740,6 @@
                     osc.stop(now + 0.2);
                 }
                 else if (type === 'ball-impact') {
-                    // Low ground bounce thump
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
                     osc.frequency.setValueAtTime(90, now);
@@ -717,7 +752,6 @@
                     osc.stop(now + 0.12);
                 }
                 else if (type === 'stone-hit') {
-                    // Sharp wooden clack for stones hitting
                     const osc1 = this.ctx.createOscillator();
                     const osc2 = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
@@ -734,7 +768,6 @@
                     osc2.stop(now + 0.08);
                 }
                 else if (type === 'rebuild-snap') {
-                    // Ascending electronic chime (arg is pitch scale)
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
                     osc.type = 'triangle';
@@ -748,7 +781,6 @@
                     osc.stop(now + 0.15);
                 }
                 else if (type === 'dodge-warning') {
-                    // Pulsing caution tone (arg is sound stereo balance panning)
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
                     const panner = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
@@ -770,7 +802,6 @@
                     osc.stop(now + 0.25);
                 }
                 else if (type === 'success') {
-                    // Joyous traditional arpeggio
                     const notes = [330, 392, 440, 523, 587, 659];
                     notes.forEach((freq, idx) => {
                         const osc = this.ctx.createOscillator();
@@ -785,7 +816,6 @@
                     });
                 }
                 else if (type === 'fail') {
-                    // Low metallic buzz
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
                     osc.type = 'sawtooth';
@@ -801,7 +831,7 @@
             }
             startAmbient() {
                 try {
-                    // Continuous warm noise wind background
+                    // Continuous grass wind background drone
                     const bufferSize = this.ctx.sampleRate * 2;
                     const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
                     const data = buffer.getChannelData(0);
@@ -814,18 +844,61 @@
                     
                     const filter = this.ctx.createBiquadFilter();
                     filter.type = 'lowpass';
-                    filter.frequency.setValueAtTime(130, this.ctx.currentTime);
+                    filter.frequency.setValueAtTime(250, this.ctx.currentTime);
                     
                     const gain = this.ctx.createGain();
-                    gain.gain.value = 0.04;
+                    gain.gain.value = 0.02;
 
                     noise.connect(filter);
                     filter.connect(gain);
                     gain.connect(this.ctx.destination);
                     noise.start();
+
+                    // Periodic relaxing bird chirps
+                    setInterval(() => {
+                        if (gameState.phase === 'MENU' || gameState.phase === 'SAFETY' || gameState.phase === 'READY' || gameState.phase === 'ROUND_COMPLETE') {
+                            this.playBirdChirp();
+                        }
+                    }, 8000 + Math.random() * 6000);
                 } catch(e) {
-                    console.log("Web Audio Ambient drone initialization failed:", e);
+                    console.log("Web Audio drone initialization failed:", e);
                 }
+            }
+            playBirdChirp() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                
+                // Bird Chirp Part 1
+                const osc1 = this.ctx.createOscillator();
+                const gain1 = this.ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(3200, now);
+                osc1.frequency.exponentialRampToValueAtTime(4200, now + 0.06);
+                osc1.frequency.exponentialRampToValueAtTime(3000, now + 0.12);
+                gain1.gain.setValueAtTime(0.015, now);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                osc1.connect(gain1);
+                gain1.connect(this.ctx.destination);
+                osc1.start();
+                osc1.stop(now + 0.12);
+                
+                // Bird Chirp Part 2 (slight echo delay)
+                setTimeout(() => {
+                    if (!this.ctx) return;
+                    const now2 = this.ctx.currentTime;
+                    const osc2 = this.ctx.createOscillator();
+                    const gain2 = this.ctx.createGain();
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(3400, now2);
+                    osc2.frequency.exponentialRampToValueAtTime(4400, now2 + 0.06);
+                    osc2.frequency.exponentialRampToValueAtTime(3100, now2 + 0.12);
+                    gain2.gain.setValueAtTime(0.015, now2);
+                    gain2.gain.exponentialRampToValueAtTime(0.001, now2 + 0.12);
+                    osc2.connect(gain2);
+                    gain2.connect(this.ctx.destination);
+                    osc2.start();
+                    osc2.stop(now2 + 0.12);
+                }, 180);
             }
         }
         const soundSynth = new SoundSynth();
@@ -900,19 +973,37 @@
         // A-FRAME COMPONENTS DEFINITIONS
         // -------------------------------------------------------------
 
-        // Locomotion component for WASD keys (desktop)
-        AFRAME.registerComponent('wasd-locomotion', {
+        // Unified controls locomotion component mapping WASD keys + Quest controllers
+        AFRAME.registerComponent('unified-locomotion', {
             init: function () {
                 this.keys = {};
                 window.addEventListener('keydown', (e) => this.keys[e.key.toLowerCase()] = true);
                 window.addEventListener('keyup', (e) => this.keys[e.key.toLowerCase()] = false);
+                
                 this.speed = 0.08;
+                
+                // Track Quest left controller thumbstick axis values
+                this.leftStick = { x: 0, y: 0 };
+                
+                // Event debouncing
+                this.spacePressed = false;
+                this.spacePressStart = 0;
+                this.qPressed = false;
+                this.ePressed = false;
+
+                // Sync listeners for controllers
+                const leftHand = document.querySelector('#leftHand');
+                if (leftHand) {
+                    leftHand.addEventListener('axismove', (evt) => {
+                        this.leftStick.x = evt.detail.axis[0];
+                        this.leftStick.y = evt.detail.axis[1];
+                    });
+                }
             },
             tick: function (time, dt) {
                 if (gameState.phase === 'MENU' || gameState.phase === 'SAFETY') return;
                 const head = document.querySelector('#head');
-                const rig = document.querySelector('#rig');
-                if (!head || !rig) return;
+                if (!head) return;
 
                 const rotation = head.object3D.quaternion;
                 const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(rotation);
@@ -924,21 +1015,90 @@
                 right.normalize();
 
                 const moveDir = new THREE.Vector3();
+                
+                // 1. KEYBOARD NAVIGATION
                 if (this.keys['w'] || this.keys['arrowup']) moveDir.add(forward);
                 if (this.keys['s'] || this.keys['arrowdown']) moveDir.addScaledVector(forward, -1);
                 if (this.keys['a'] || this.keys['arrowleft']) moveDir.addScaledVector(right, -1);
                 if (this.keys['d'] || this.keys['arrowright']) moveDir.add(right);
 
-                if (moveDir.lengthSq() > 0) {
+                // 2. META QUEST 3 LOCOMOTION
+                if (Math.abs(this.leftStick.x) > 0.15 || Math.abs(this.leftStick.y) > 0.15) {
+                    moveDir.addScaledVector(forward, -this.leftStick.y);
+                    moveDir.addScaledVector(right, this.leftStick.x);
+                }
+
+                // Apply blended physical movements
+                if (moveDir.lengthSq() > 0.01) {
                     moveDir.normalize().multiplyScalar(this.speed);
-                    rig.object3D.position.add(moveDir);
+                    this.el.object3D.position.add(moveDir);
                     
-                    // Clamp inside courtyard
-                    rig.object3D.position.x = Math.max(bounds.xMin, Math.min(bounds.xMax, rig.object3D.position.x));
-                    rig.object3D.position.z = Math.max(bounds.zMin, Math.min(bounds.zMax, rig.object3D.position.z));
+                    // Clamp bounds
+                    this.el.object3D.position.x = Math.max(bounds.xMin, Math.min(bounds.xMax, this.el.object3D.position.x));
+                    this.el.object3D.position.z = Math.max(bounds.zMin, Math.min(bounds.zMax, this.el.object3D.position.z));
                     
-                    // Verify virtual play boundary safety alert
-                    checkSafetyBoundary(rig.object3D.position);
+                    checkSafetyBoundary(this.el.object3D.position);
+                }
+
+                // 3. KEYBOARD SNAP TURNING (Q / E keys)
+                if (this.keys['q']) {
+                    if (!this.qPressed) {
+                        this.el.object3D.rotateY(THREE.MathUtils.degToRad(45));
+                        this.qPressed = true;
+                        soundSynth.play('rebuild-snap', 700);
+                    }
+                } else {
+                    this.qPressed = false;
+                }
+
+                if (this.keys['e']) {
+                    if (!this.ePressed) {
+                        this.el.object3D.rotateY(THREE.MathUtils.degToRad(-45));
+                        this.ePressed = true;
+                        soundSynth.play('rebuild-snap', 700);
+                    }
+                } else {
+                    this.ePressed = false;
+                }
+
+                // 4. SYNCHRONIZED KEYBOARD GRABBING & THROWING (Spacebar)
+                if (this.keys[' ']) {
+                    if (!this.spacePressed) {
+                        this.spacePressed = true;
+                        this.spacePressStart = performance.now();
+                        
+                        // Grab ball if standing near and not holding anything
+                        if ((ball.state === 'held' || ball.state === 'stopped') && !grabbedObj) {
+                            const rigPos = this.el.object3D.position;
+                            const ballPos = new THREE.Vector3(ball.x, ball.y, ball.z);
+                            const dist = rigPos.distanceTo(ballPos);
+                            
+                            if (dist < 2.5) {
+                                grabObject(ball.el, head, true);
+                            }
+                        }
+                    } else {
+                        // Display throwing charge HUD indicator
+                        if (grabbedObj === ball.el && grabbingController === head) {
+                            const duration = (performance.now() - this.spacePressStart) / 1000;
+                            const power = Math.min(100, Math.round((Math.min(1.2, duration) / 1.2) * 100));
+                            showCenterInstructions(`Charging Throw: ${power}% (Release Space to Throw)`);
+                        }
+                    }
+                } else {
+                    if (this.spacePressed) {
+                        this.spacePressed = false;
+                        if (grabbedObj === ball.el && grabbingController === head) {
+                            const duration = (performance.now() - this.spacePressStart) / 1000;
+                            const forceMult = Math.min(22, 9 + duration * 11);
+                            
+                            const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(head.object3D.quaternion);
+                            dir.y += 0.18; // upward launch lift
+                            dir.normalize().multiplyScalar(forceMult);
+                            
+                            releaseObject(dir);
+                        }
+                    }
                 }
             }
         });
@@ -976,37 +1136,17 @@
                 }
             },
             onTriggerUp: function () {
+                // Ensure only the controller holding the object can release it
                 if (grabbedObj && grabbingController === this.el) {
                     releaseObject(this.velocity);
                 }
             },
             onAxisMove: function (evt) {
-                // VR Locomotion (Left Thumbstick) & Snap Turning (Right Thumbstick)
+                // Snap Turning comfort logic for Right Thumbstick
                 const axes = evt.detail.axis;
                 const rig = document.querySelector('#rig');
-                const head = document.querySelector('#head');
                 
-                if (this.data.hand === 'left') {
-                    // Locomotion
-                    const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(head.object3D.quaternion);
-                    forward.y = 0;
-                    forward.normalize();
-                    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(head.object3D.quaternion);
-                    right.y = 0;
-                    right.normalize();
-
-                    const move = new THREE.Vector3()
-                        .addScaledVector(forward, -axes[1])
-                        .addScaledVector(right, axes[0]);
-                    
-                    if (move.lengthSq() > 0.05) {
-                        rig.object3D.position.addScaledVector(move, 0.08);
-                        rig.object3D.position.x = Math.max(bounds.xMin, Math.min(bounds.xMax, rig.object3D.position.x));
-                        rig.object3D.position.z = Math.max(bounds.zMin, Math.min(bounds.zMax, rig.object3D.position.z));
-                        checkSafetyBoundary(rig.object3D.position);
-                    }
-                } else {
-                    // Snap Turning comfort logic
+                if (this.data.hand === 'right') {
                     if (!rig.userData) rig.userData = { canTurn: true };
                     if (Math.abs(axes[0]) > 0.75) {
                         if (rig.userData.canTurn) {
@@ -1022,15 +1162,13 @@
             }
         });
 
-        // Desktop fallback interact component
+        // Desktop fallback click-and-drag interact component
         AFRAME.registerComponent('desktop-interact', {
             init: function () {
                 this.el.addEventListener('mousedown', this.onMouseDown.bind(this));
-                
-                // Track mouse pull back for desktop throw
                 this.clickStart = 0;
             },
-            onMouseDown: function (evt) {
+            onMouseDown: function () {
                 // Ignore if in VR mode or already grabbed
                 const scene = document.querySelector('a-scene');
                 if (scene.is('vr-mode') || grabbedObj) return;
@@ -1043,13 +1181,13 @@
                 const self = this;
                 const releaseHandler = function () {
                     window.removeEventListener('mouseup', releaseHandler);
-                    if (grabbedObj) {
-                        // Calculate throw velocity based on camera direction & hold duration
+                    // Ensure we only release desktop mouse-held objects
+                    if (grabbedObj && grabbingController === head) {
                         const duration = (performance.now() - self.clickStart) / 1000;
-                        const forceMult = Math.min(20, 8 + duration * 10); // Hold longer for stronger throw
+                        const forceMult = Math.min(22, 9 + duration * 11);
 
                         const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(head.object3D.quaternion);
-                        dir.y += 0.15; // Launch slightly upwards
+                        dir.y += 0.18;
                         dir.normalize().multiplyScalar(forceMult);
                         
                         releaseObject(dir);
@@ -1063,7 +1201,7 @@
         AFRAME.registerComponent('hover-highlight', {
             init: function () {
                 this.el.addEventListener('raycaster-intersection', () => {
-                    this.el.setAttribute('material', 'emissive', '#3a3010');
+                    this.el.setAttribute('material', 'emissive', '#254e20'); // green highlight
                 });
                 this.el.addEventListener('raycaster-intersection-cleared', () => {
                     if (grabbedObj !== this.el) {
@@ -1078,11 +1216,11 @@
             init: function () {
                 this.el.addEventListener('mouseenter', () => {
                     this.el.setAttribute('scale', '1.05 1.05 1.05');
-                    this.el.setAttribute('material', 'color', '#ffaa44');
+                    this.el.setAttribute('material', 'color', '#fbc02d');
                 });
                 this.el.addEventListener('mouseleave', () => {
                     this.el.setAttribute('scale', '1 1 1');
-                    this.el.setAttribute('material', 'color', '#ff8c00');
+                    this.el.setAttribute('material', 'color', '#2e7d32');
                 });
                 this.el.addEventListener('mousedown', () => {
                     soundSynth.play('rebuild-snap', 600);
@@ -1158,11 +1296,11 @@
             const canvas = document.getElementById('pedestalCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#4a2b10'; // Traditional dark wood ring
+            ctx.fillStyle = '#5d4037'; // Traditional dark wood ring
             ctx.fillRect(0, 0, 256, 256);
             
             // Wood grain rings
-            ctx.strokeStyle = '#231102';
+            ctx.strokeStyle = '#3e2723';
             ctx.lineWidth = 2;
             for (let r = 10; r < 180; r += 14) {
                 ctx.beginPath();
@@ -1176,35 +1314,57 @@
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             
-            // Saffron sand/mud
-            ctx.fillStyle = '#c68a4c'; 
+            // Lush Grass Green base
+            ctx.fillStyle = '#55a630'; 
             ctx.fillRect(0, 0, 512, 512);
             
-            // Grain noise
-            for (let i = 0; i < 20000; i++) {
+            // Grain noise (grassy details)
+            for (let i = 0; i < 22000; i++) {
                 const x = Math.random() * 512;
                 const y = Math.random() * 512;
-                const alpha = Math.random() * 0.14;
-                ctx.fillStyle = Math.random() > 0.5 ? `rgba(255,255,255,${alpha})` : `rgba(8c,3c,0,${alpha})`;
+                const alpha = Math.random() * 0.16;
+                ctx.fillStyle = Math.random() > 0.5 ? `rgba(163,211,81,${alpha})` : `rgba(30,75,20,${alpha})`;
                 ctx.fillRect(x, y, 1.5, 1.5);
             }
             
-            // Draw traditional Indian playground court boundary outline
-            ctx.strokeStyle = 'rgba(255, 235, 59, 0.35)'; // Saffron yellow chalk line
-            ctx.lineWidth = 10;
-            ctx.strokeRect(30, 30, 452, 452);
-            
-            // Decorative center floral kolam/mandala pattern under the stone stack
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
-            ctx.lineWidth = 4;
+            // Draw a sandy path/pitch in the center (from z = -8 to z = 2, which corresponds to vertical in canvas coords)
+            // Center is (256, 256)
+            ctx.fillStyle = 'rgba(230, 200, 160, 0.9)'; // Sand color
+            // Draw circle around pedestal (z=-4 is forward of center, say y=170 in canvas)
             ctx.beginPath();
-            ctx.arc(256, 256, 100, 0, Math.PI * 2);
-            ctx.stroke();
-            for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
-                ctx.beginPath();
-                ctx.arc(256 + Math.cos(angle)*60, 256 + Math.sin(angle)*60, 50, 0, Math.PI * 2);
-                ctx.stroke();
+            ctx.arc(256, 170, 70, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Draw circle around player base (z=1.2 is backward of center, say y=380 in canvas)
+            ctx.beginPath();
+            ctx.arc(256, 380, 70, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Draw connecting path
+            ctx.fillRect(216, 170, 80, 210);
+
+            // Draw sand speckles on the sandy pitch
+            for (let i = 0; i < 4000; i++) {
+                const x = 216 + Math.random() * 80;
+                const y = 170 + Math.random() * 210;
+                const alpha = Math.random() * 0.15;
+                ctx.fillStyle = Math.random() > 0.5 ? '#fff' : '#b68c5c';
+                ctx.fillRect(x, y, 1.2, 1.2);
             }
+
+            // Draw traditional white chalk playground lines
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)'; 
+            ctx.lineWidth = 4;
+            // Draw throw line (crease) at player position
+            ctx.beginPath();
+            ctx.moveTo(180, 340);
+            ctx.lineTo(332, 340);
+            ctx.stroke();
+
+            // Draw outer play court boundary line
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(20, 20, 472, 472);
         }
 
         // -------------------------------------------------------------
@@ -1296,7 +1456,6 @@
             ball.el.setAttribute('position', `${ball.x} ${ball.y} ${ball.z}`);
             ball.el.setAttribute('material', 'emissive', '#000000');
             
-            // If VR mode is active, place ball floating near right controller if empty
             if (document.querySelector('a-scene').is('vr-mode')) {
                 ball.state = 'held';
             }
@@ -1322,7 +1481,7 @@
             }
             
             soundSynth.play('rebuild-snap', 400);
-            el.setAttribute('material', 'emissive', '#302810');
+            el.setAttribute('material', 'emissive', '#254e20');
         }
 
         function releaseObject(velocityVector) {
@@ -1509,7 +1668,6 @@
                     defBall.vz *= 0.9;
                     
                     if (Math.abs(defBall.vx) + Math.abs(defBall.vz) < 0.2) {
-                        // Deactivate once rolled to stop
                         defBall.active = false;
                         defBall.el.setAttribute('visible', false);
                     }
@@ -1613,8 +1771,6 @@
             // Highlight snapping box preview if the correct index order is carried close to pedestal
             if (stone.index === gameState.stackedCount) {
                 const distXZ = Math.sqrt(stone.x*stone.x + (stone.z - (-4))*(stone.z - (-4)));
-                
-                // Pedestal height + height of stones stacked below
                 const targetY = 0.2 + (gameState.stackedCount * 0.08) + 0.04; 
                 const distY = Math.abs(stone.y - targetY);
 
@@ -1651,7 +1807,6 @@
                     gameState.stackedCount++;
                     gameState.score += 150; // Rebuild Snap Score
                     
-                    // Increment chord pitch chime
                     soundSynth.play('rebuild-snap', 261.63 * Math.pow(1.122, gameState.stackedCount));
                     document.querySelector('#snap-guide').setAttribute('visible', false);
                     updateHUD();
@@ -1684,7 +1839,6 @@
                     triggerAIAim();
                 }
             } else if (AI.state === 'aiming') {
-                // Point arm upwards preparing throw
                 AI.timer += dt;
                 const armRot = Math.min(90, AI.timer * 180);
                 AI.armEl.setAttribute('rotation', `${armRot} 0 0`);
@@ -1693,7 +1847,6 @@
                     triggerAIThrow();
                 }
             } else if (AI.state === 'throwing') {
-                // Swing arm down and fire defender projectile
                 AI.timer += dt;
                 const armRot = Math.max(0, 90 - (AI.timer * 270));
                 AI.armEl.setAttribute('rotation', `${armRot} 0 0`);
@@ -1709,7 +1862,6 @@
             AI.state = 'aiming';
             AI.timer = 0;
             
-            // Flash red warning overlay screen or 3D target HUD pointer
             const arrow = document.querySelector('#vr-warning-arrow');
             arrow.setAttribute('visible', true);
             arrow.setAttribute('scale', '0.4 0.4 0.4');
@@ -1720,7 +1872,6 @@
             AI.state = 'throwing';
             AI.timer = 0;
             
-            // Sound spatial balance warning
             const rig = document.querySelector('#rig');
             const panVal = Math.max(-1.0, Math.min(1.0, (AI.x - rig.object3D.position.x) / 4));
             soundSynth.play('dodge-warning', panVal);
@@ -1740,7 +1891,6 @@
 
             const speed = gameState.difficulty === 'easy' ? 9.5 : (gameState.difficulty === 'medium' ? 14 : 19);
             
-            // Add targeting variation / mistake variance
             const variance = gameState.difficulty === 'easy' ? 0.6 : (gameState.difficulty === 'medium' ? 0.35 : 0.1);
             targetPos.x += (Math.random() - 0.5) * variance * 3;
             targetPos.y += (Math.random() - 0.5) * variance;
@@ -1756,7 +1906,6 @@
             defBall.el.setAttribute('visible', false);
             soundSynth.play('fail');
             
-            // Flash Screen Red
             const flash = document.getElementById('flash-screen');
             flash.style.opacity = '1';
             setTimeout(() => flash.style.opacity = '0', 250);
@@ -1787,7 +1936,6 @@
             gameState.phase = 'ROUND_COMPLETE';
             soundSynth.play('success');
             
-            // Calculate rebuild speed score bonus
             const timeTaken = Math.round((performance.now() - gameState.rebuildStartTime) / 1000);
             const speedBonus = Math.max(0, (30 - timeTaken) * 50);
             const perfectBonus = gameState.lives === 3 ? 500 : 0;
@@ -1795,12 +1943,10 @@
             
             gameState.score += roundScore;
             
-            // Stop AI
             AI.el.setAttribute('visible', false);
             defBall.active = false;
             defBall.el.setAttribute('visible', false);
 
-            // Show breakdown modal
             document.getElementById('gameover-title').innerText = "ROUND COMPLETE!";
             document.getElementById('res-hits').innerText = "Tower Demolished (+100)";
             document.getElementById('res-speed').innerText = `${timeTaken}s (Bonus +${speedBonus})`;
@@ -1816,7 +1962,6 @@
             gameState.phase = 'GAME_OVER';
             soundSynth.play('fail');
 
-            // Hide entities
             AI.el.setAttribute('visible', false);
             defBall.active = false;
             defBall.el.setAttribute('visible', false);
@@ -1835,7 +1980,6 @@
         function checkSafetyBoundary(position) {
             const dist = Math.sqrt(position.x * position.x + position.z * position.z);
             if (dist > 6.0) {
-                // Player stepped outside spatial boundary ring
                 showCenterInstructions("⚠️ STEP BACK INSIDE THE YELLOW PLAY BOUNDARY RING!");
                 soundSynth.play('dodge-warning', 0);
             }
@@ -1858,15 +2002,12 @@
         }
 
         function showScreen(screenId) {
-            // Hide all 2D panels
             const screens = document.querySelectorAll('.overlay-screen');
             screens.forEach(s => s.classList.remove('active'));
             
-            // Show requested
             const target = document.getElementById(screenId);
             if (target) target.classList.add('active');
 
-            // Float 3D VR Board menu inside headset context if VR is active
             const vrMenu = document.querySelector('#vr-menu-board');
             if (screenId === 'menu-screen' || screenId === 'practice-screen') {
                 if (document.querySelector('a-scene').is('vr-mode')) {
@@ -1886,18 +2027,6 @@
             setTimeout(() => el.classList.remove('visible'), 4000);
         }
 
-        // On DOM Loaded
-        window.addEventListener('load', () => {
-            initProceduralTextures();
-            initSceneEntities();
-            
-            // Prompt safety warning before opening main menu
-            showScreen('safety-screen');
-            
-            // Start rendering updates loop
-            requestAnimationFrame(update);
-        });
-
         function updateHUD() {
             document.getElementById('hud-phase').innerText = gameState.phase;
             document.getElementById('hud-score').innerText = gameState.score.toString().padStart(4, '0');
@@ -1905,7 +2034,6 @@
             document.getElementById('hud-stones').innerText = `${gameState.stackedCount}/7`;
             document.getElementById('hud-lives').innerText = gameState.lives;
 
-            // Sync 3D VR Floating text
             const vrHUDText = document.querySelector('#vr-hud-text');
             if (vrHUDText) {
                 vrHUDText.setAttribute('value', `PHASE: ${gameState.phase}  |  SCORE: ${gameState.score}  |  TIME: ${Math.round(gameState.timeRemaining)}  |  LIVES: ${gameState.lives}`);
@@ -1920,18 +2048,15 @@
             gameState.difficulty = difficulty;
             gameState.isPractice = false;
             
-            // Set speed parameters based on selection
             if (difficulty === 'easy') defBall.cooldown = 4.8;
             else if (difficulty === 'medium') defBall.cooldown = 3.5;
             else defBall.cooldown = 2.4;
 
-            // Trigger safety instructions before starting play loop
             const screens = document.querySelectorAll('.overlay-screen');
             screens.forEach(s => s.classList.remove('active'));
             
             document.getElementById('hud').classList.add('visible');
             
-            // Hide 3D VR floating menu board if inside headset
             document.querySelector('#vr-menu-board').setAttribute('visible', false);
             document.querySelector('#vr-hud').setAttribute('visible', true);
             
@@ -1943,7 +2068,6 @@
             gameState.isPractice = true;
             gameState.practiceType = type;
             
-            // Hide overlay screens
             const screens = document.querySelectorAll('.overlay-screen');
             screens.forEach(s => s.classList.remove('active'));
             
@@ -1954,21 +2078,17 @@
 
             if (type === 'throw') {
                 showCenterInstructions("PRACTICE ARENA: Throw ball repeatedly to knock down the tower.");
-                // Give infinite ball resets
             } else if (type === 'stack') {
-                // Scatter tower on start instantly for stack practice
                 showCenterInstructions("PRACTICE ARENA: Pick up scattered stones and stack largest-to-smallest.");
                 triggerTowerCollapse();
-                // Disable AI defender attacks in this mode
             } else if (type === 'dodge') {
                 showCenterInstructions("PRACTICE ARENA: Practice physical dodging as AI opponent attacks.");
-                gameState.phase = 'REBUILD'; // trigger AI script
+                gameState.phase = 'REBUILD';
                 AI.el.setAttribute('visible', true);
             }
         }
 
         function restartRound() {
-            // Re-hide panels and reset arena
             const screens = document.querySelectorAll('.overlay-screen');
             screens.forEach(s => s.classList.remove('active'));
             
@@ -1982,17 +2102,14 @@
         // WEBXR VR EVENT LISTENERS
         // -------------------------------------------------------------
         document.querySelector('a-scene').addEventListener('enter-vr', () => {
-            // Set up passthrough if AR mode is requested
             const scene = document.querySelector('a-scene');
             if (scene.is('ar-mode')) {
-                // Hide solid courtyard models to reveal real background
                 document.querySelector('#courtyard-env').setAttribute('visible', false);
-                showCenterInstructions("AR Passthrough Active: Re-centering stones on horizontal anchor plane.");
+                showCenterInstructions("AR Passthrough Active: Anchoring components to real ground.");
             } else {
                 document.querySelector('#courtyard-env').setAttribute('visible', true);
             }
             
-            // Adjust HUD layouts
             document.getElementById('hud').classList.remove('visible');
             document.querySelector('#vr-menu-board').setAttribute('visible', true);
             document.querySelector('#vr-menu-board').setAttribute('scale', '1 1 1');
@@ -2016,7 +2133,7 @@
             requestAnimationFrame(update);
             
             let dt = (time - lastTime) / 1000;
-            if (dt > 0.1) dt = 0.1; // clamp delta to prevent physics clipping
+            if (dt > 0.1) dt = 0.1; // clamp delta
             lastTime = time;
 
             // Clock countdown
@@ -2040,7 +2157,6 @@
             // Normal Striker Ball Out of bounds auto-reset
             if (gameState.phase === 'READY' || gameState.phase === 'STRIKE') {
                 if (ball.state === 'thrown' && ball.z < -9) {
-                    // Check if ball missed
                     if (gameState.stackedCount === 7) {
                         gameState.strikeAttempts--;
                         if (gameState.strikeAttempts <= 0) {
@@ -2056,6 +2172,18 @@
             updatePhysics(dt);
             updateAI(dt);
         }
+
+        // On DOM Loaded
+        window.addEventListener('load', () => {
+            initProceduralTextures();
+            initSceneEntities();
+            
+            // Prompt safety warning before opening main menu
+            showScreen('safety-screen');
+            
+            // Start rendering updates loop
+            requestAnimationFrame(update);
+        });
     </script>
 </body>
 </html>
